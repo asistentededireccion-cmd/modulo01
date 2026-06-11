@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "google-ads-mcp": {
+      "command": "pipx",
+      "args": [
+        "run",
+        "--spec",
+        "git+https://github.com/googleads/google-ads-mcp.git",
+        "google-ads-mcp"
+      ],
+      "env": {
+        "GOOGLE_PROJECT_ID": "REEMPLAZA_CON_TU_PROJECT_ID",
+        "GOOGLE_ADS_DEVELOPER_TOKEN": "REEMPLAZA_CON_TU_TOKEN_DE_22_CARACTERES",
+        "GOOGLE_ADS_LOGIN_CUSTOMER_ID": "REEMPLAZA_CON_TU_ID_DE_CUENTA_DE_GOOGLE_ADS"
+      }
+    }
+  }
+}

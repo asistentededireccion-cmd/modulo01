@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glam Growth | Actividades Módulo 1</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-champagne: #FDFBF7;
+            --bg-soft: #F5F0E1;
+            --accent-gold: #C5A059;
+            --dark-brown: #3D2B1F;
+            --text-muted: #6B5B51;
+            --white: #FFFFFF;
+            --green: #5B8C6E;
+            --yellow: #D9A441;
+            --red: #C66B5A;
+            --shadow: 0 10px 30px rgba(61, 43, 31, 0.10);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-champagne);
+            color: var(--dark-brown);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo { font-family: 'Playfair Display', serif; font-weight: 700; }
+
+        /* ---------- TOP NAV ---------- */
+        header {
+            background: rgba(253, 251, 247, 0.9);
+            backdrop-filter: blur(12px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            gap: 16px;
+        }
+
+        .logo { font-size: 22px; letter-spacing: 2px; white-space: nowrap; }
+        .logo .growth { color: var(--accent-gold); font-style: italic; margin-left: 4px; }
+
+        .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+
+        .nav-tabs button {
+            background: transparent;
+            border: none;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-muted);
+            padding: 8px 14px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .nav-tabs button:hover { color: var(--dark-brown); background: var(--bg-soft); }
+        .nav-tabs button.active { background: var(--dark-brown); color: var(--white); }
+
+        /* ---------- SLIDES ---------- */
+        main { max-width: 1100px; margin: 0 auto; padding: 108px 24px 140px; }
+
+        .slide { display: none; animation: fade 0.4s ease; }
+        .slide.active { display: block; }
+
+        @keyframes fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+        .badge {
+            background: rgba(197, 160, 89, 0.12);
+            color: var(--accent-gold);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            display: inline-block;
+            margin-bottom: 18px;
+        }
+
+        .slide h1 { font-size: 46px; line-height: 1.12; margin-bottom: 18px; }
+        .slide h1 .accent { color: var(--accent-gold); }
+        .slide h2 { font-size: 30px; margin: 32px 0 14px; }
+        .lead { font-size: 19px; color: var(--text-muted); max-width: 760px; margin-bottom: 24px; }
+
+        .card {
+            background: var(--white);
+            border: 1px solid rgba(197, 160, 89, 0.15);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .objective {
+            background: var(--bg-soft);
+            border-left: 5px solid var(--accent-gold);
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin-bottom: 24px;
+            font-size: 16px;
+        }
+        .objective strong { color: var(--dark-brown); }
+
+        .quote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 21px;
+            color: var(--dark-brown);
+            border-top: 1px solid var(--bg-soft);
+            padding-top: 22px;
+            margin-top: 8px;
+        }
+        .quote::before { content: '“'; color: var(--accent-gold); font-size: 30px; }
+        .quote::after { content: '”'; color: var(--accent-gold); font-size: 30px; }
+
+        .pill-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+        .pill {
+            background: var(--bg-soft); color: var(--dark-brown);
+            padding: 8px 16px; border-radius: 50px; font-size: 14px; font-weight: 600;
+        }
+
+        /* ---------- HERO CARDS ---------- */
+        .activity-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; }
+        .act-card {
+            background: var(--white); border-radius: 24px; padding: 28px;
+            border: 1px solid rgba(197, 160, 89, 0.15); box-shadow: var(--shadow);
+            cursor: pointer; transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+        .act-card:hover { transform: translateY(-8px); border-color: var(--accent-gold); }
+        .act-card .num { font-family: 'Playfair Display', serif; font-size: 40px; color: var(--accent-gold); }
+        .act-card h3 { font-size: 20px; margin: 8px 0 10px; }
+        .act-card p { font-size: 14px; color: var(--text-muted); }
+
+        /* ---------- TABLES / INPUTS ---------- */
+        table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+        th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--bg-soft); font-size: 14px; vertical-align: middle; }
+        th { font-weight: 800; color: var(--dark-brown); font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        input[type="text"], input[type="number"], textarea, select {
+            font-family: 'Outfit', sans-serif;
+            width: 100%;
+            border: 1px solid rgba(197, 160, 89, 0.25);
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-size: 14px;
+            color: var(--dark-brown);
+            background: var(--bg-champagne);
+            transition: border-color 0.2s ease;
+        }
+        input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent-gold); background: var(--white); }
+        textarea { resize: vertical; min-height: 46px; }
+
+        label { font-weight: 600; font-size: 14px; display: block; margin: 14px 0 6px; }
+
+        .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+        .btn {
+            background: var(--accent-gold); color: var(--white); border: none;
+            font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 14px;
+            padding: 12px 22px; border-radius: 50px; cursor: pointer;
+            transition: all 0.25s ease; box-shadow: 0 8px 18px rgba(197, 160, 89, 0.3);
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn.ghost { background: transparent; color: var(--dark-brown); border: 1px solid var(--accent-gold); box-shadow: none; }
+        .btn.small { padding: 8px 16px; font-size: 13px; }
+        .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+
+        .row-del { background: none; border: none; color: var(--red); cursor: pointer; font-size: 18px; font-weight: 800; }
+
+        /* type select color coding */
+        select.type-O { color: var(--red); font-weight: 700; }
+        select.type-A { color: var(--yellow); font-weight: 700; }
+        select.type-E { color: var(--green); font-weight: 700; }
+
+        /* summary */
+        .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+        .sum-box { background: var(--bg-soft); border-radius: 16px; padding: 20px; text-align: center; }
+        .sum-box .big { font-size: 32px; font-weight: 800; font-family: 'Playfair Display', serif; }
+        .sum-box.O .big { color: var(--red); }
+        .sum-box.A .big { color: var(--yellow); }
+        .sum-box.E .big { color: var(--green); }
+        .sum-box .lbl { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+
+        /* score buttons */
+        .score-group { display: inline-flex; gap: 4px; }
+        .score-group button {
+            width: 34px; height: 34px; border-radius: 8px; border: 1px solid rgba(197,160,89,0.3);
+            background: var(--bg-champagne); cursor: pointer; font-weight: 700; color: var(--text-muted);
+            font-family: 'Outfit', sans-serif; transition: all 0.15s ease;
+        }
+        .score-group button.sel { background: var(--accent-gold); color: var(--white); border-color: var(--accent-gold); }
+
+        .checklist { list-style: none; margin-top: 8px; }
+        .checklist li { display: flex; align-items: flex-start; gap: 12px; padding: 8px 0; font-size: 15px; }
+        .checklist input[type="checkbox"] { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--accent-gold); cursor: pointer; }
+
+        /* ---------- FOOTER NAV ---------- */
+        .footer-nav {
+            position: fixed; bottom: 0; left: 0; width: 100%;
+            background: rgba(253, 251, 247, 0.92); backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(197, 160, 89, 0.2);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 14px 24px; z-index: 1000;
+        }
+        .footer-nav .progress { flex: 1; margin: 0 24px; height: 6px; background: var(--bg-soft); border-radius: 10px; overflow: hidden; }
+        .footer-nav .progress span { display: block; height: 100%; background: var(--accent-gold); transition: width 0.4s ease; width: 20%; }
+        .step-label { font-size: 13px; color: var(--text-muted); font-weight: 600; white-space: nowrap; }
+
+        .save-hint { font-size: 12px; color: var(--text-muted); font-style: italic; margin-top: 10px; }
+
+        @media (max-width: 900px) {
+            .activity-grid, .summary { grid-template-columns: 1fr; }
+            .field-grid { grid-template-columns: 1fr; }
+            .slide h1 { font-size: 34px; }
+            .nav-tabs { display: none; }
+        }
+
+        /* ---------- PRINT ---------- */
+        @media print {
+            header, .footer-nav, .btn-row, .nav-tabs { display: none !important; }
+            .slide { display: block !important; page-break-after: always; }
+            main { padding: 0; max-width: 100%; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="logo"><span>GLAM</span><span class="growth">GROWTH</span></div>
+            <div class="nav-tabs">
+                <button data-go="0" class="active">Inicio</button>
+                <button data-go="1">1.1 Tiempo</button>
+                <button data-go="2">1.2 Marca</button>
+                <button data-go="3">1.3 Avatar</button>
+                <button data-go="4">Cierre</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ============ SLIDE 0: INICIO ============ -->
+        <section class="slide active" id="s0">
+            <span class="badge">MÓDULO 1 · ACTIVIDADES EN VIVO</span>
+            <h1>Mentalidad y <span class="accent">Reposicionamiento de Marca</span></h1>
+            <p class="lead">Tres talleres prácticos para hacer el salto de operario a dueño de negocio. Vamos a
+                completarlos juntos durante la clase. Todo se guarda en este dispositivo y se sincroniza con la base
+                de datos de la formación.</p>
+
+            <div class="card" style="border-color:var(--accent-gold);">
+                <h2 style="margin-top:0;">👤 Identificate para registrar tus respuestas</h2>
+                <div class="field-grid">
+                    <div><label>Tu nombre</label><input type="text" data-key="alumno_nombre" id="alumnoNombre" placeholder="Ej: Laura Gómez"></div>
+                    <div><label>Tu email</label><input type="email" data-key="alumno_email" id="alumnoEmail" placeholder="Ej: laura@email.com"></div>
+                </div>
+                <p class="save-hint" id="syncStatus">⏳ Sin conexión a la base todavía…</p>
+            </div>
+
+            <div class="activity-grid">
+                <div class="act-card" data-go="1">
+                    <div class="num">01</div>
+                    <h3>Auditoría de Tiempo</h3>
+                    <p>Descubrí en qué se te va el día y qué podés delegar o automatizar.</p>
+                </div>
+                <div class="act-card" data-go="2">
+                    <div class="num">02</div>
+                    <h3>Auditoría Visual de Marca</h3>
+                    <p>Mirá tu negocio con ojos de cliente y subí tu valor percibido.</p>
+                </div>
+                <div class="act-card" data-go="3">
+                    <div class="num">03</div>
+                    <h3>Avatar de Cliente Ideal</h3>
+                    <p>Definí a quién querés atraer para filtrar a los clientes correctos.</p>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top:32px;">
+                <h2 style="margin-top:0;">Cómo vamos a trabajar</h2>
+                <ul class="checklist">
+                    <li><input type="checkbox"> Presentamos el concepto de cada lección (5 min).</li>
+                    <li><input type="checkbox"> Completamos la actividad en vivo en esta pantalla (10–15 min).</li>
+                    <li><input type="checkbox"> Validamos con la rúbrica y definimos la tarea de 7 días.</li>
+                </ul>
+                <p class="save-hint">💾 Todo lo que escribas se guarda solo. Para reiniciar usá el botón "Limpiar" de cada actividad.</p>
+            </div>
+        </section>
+
+        <!-- ============ SLIDE 1: AUDITORÍA DE TIEMPO ============ -->
+        <section class="slide" id="s1">
+            <span class="badge">LECCIÓN 1.1</span>
+            <h1>Auditoría de <span class="accent">Tiempo</span></h1>
+            <div class="objective"><strong>Objetivo:</strong> ver con números en qué se te va el día y descubrir qué
+                tareas podés delegar o automatizar para enfocarte en lo estratégico.</div>
+
+            <div class="pill-row">
+                <span class="pill" style="color:var(--red)">🔴 O = Operativa (bajo valor)</span>
+                <span class="pill" style="color:var(--yellow)">🟡 A = Administrativa</span>
+                <span class="pill" style="color:var(--green)">🟢 E = Estratégica (alto valor)</span>
+            </div>
+
+            <div class="card">
+                <table id="timeTable">
+                    <thead>
+                        <tr>
+                            <th style="width:80px;">Hora</th>
+                            <th>Actividad</th>
+                            <th style="width:130px;">Tipo</th>
+                            <th style="width:90px;">Min.</th>
+                            <th style="width:150px;">Decisión</th>
+                            <th style="width:40px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <div class="btn-row">
+                    <button class="btn small" onclick="addTimeRow()">＋ Agregar fila</button>
+                    <button class="btn small ghost" onclick="clearActivity('time')">Limpiar</button>
+                </div>
+
+                <div class="summary">
+                    <div class="sum-box O"><div class="big" id="sumO">0</div><div class="lbl">min. Operativas</div></div>
+                    <div class="sum-box A"><div class="big" id="sumA">0</div><div class="lbl">min. Administrativas</div></div>
+                    <div class="sum-box E"><div class="big" id="sumE">0</div><div class="lbl">min. Estratégicas</div></div>
+                </div>
+
+                <label>Mis 3 mayores "ladrones de tiempo" (a delegar / automatizar ya):</label>
+                <textarea data-key="time_ladrones" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea>
+
+                <div class="field-grid">
+                    <div>
+                        <label>¿Cuánto vale mi hora estratégica? ($)</label>
+                        <input type="number" data-key="time_valorHora" placeholder="Ej: 50">
+                    </div>
+                    <div>
+                        <label>Mi primera acción de esta semana:</label>
+                        <input type="text" data-key="time_accion" placeholder="Ej: delegar la limpieza del local">
+                    </div>
+                </div>
+                <p class="save-hint">💡 "El sistema es el que corta el pelo, no la persona". Cuanto más tiempo 🟢 verde tengas, más cerca estás de ser dueño.</p>
+            </div>
+
+            <p class="quote">Si tu negocio necesita que estés ahí para funcionar, no tenés un negocio, tenés un empleo con un jefe muy exigente: vos mismo.</p>
+        </section>
+
+        <!-- ============ SLIDE 2: AUDITORÍA VISUAL ============ -->
+        <section class="slide" id="s2">
+            <span class="badge">LECCIÓN 1.2</span>
+            <h1>Auditoría Visual <span class="accent">"Ojo de Cliente"</span></h1>
+            <div class="objective"><strong>Objetivo:</strong> mirar tu negocio con los ojos de un cliente nuevo y
+                detectar qué comunica "lujo y cuidado" vs. qué comunica "informalidad".</div>
+
+            <div class="card">
+                <h2 style="margin-top:0;">¿Qué comunica hoy cada punto de contacto?</h2>
+                <p class="lead" style="font-size:15px;">Puntuá de 1 (informalidad) a 4 (lujo y cuidado).</p>
+                <table id="visualTable">
+                    <thead>
+                        <tr>
+                            <th style="width:34%;">Punto de contacto</th>
+                            <th>¿Qué comunica hoy?</th>
+                            <th style="width:180px;">Puntaje 1–4</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <div class="sum-box E" style="max-width:260px; margin-top:20px;">
+                    <div class="big" id="visualAvg">–</div>
+                    <div class="lbl">Promedio de marca (sobre 4)</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 style="margin-top:0;">Mis 3 Pilares Premium</h2>
+                <div class="field-grid">
+                    <div>
+                        <label>Paleta de colores (tonos que transmiten calma)</label>
+                        <input type="text" data-key="vis_paleta" placeholder="Ej: crema, verde agua, marrón tierra">
+                    </div>
+                    <div>
+                        <label>Tipografía / estilo</label>
+                        <input type="text" data-key="vis_tipo" placeholder="Ej: serif elegante + sans simple">
+                    </div>
+                </div>
+                <label>Detalle "Efecto Starbucks" que voy a sumar</label>
+                <input type="text" data-key="vis_wow" placeholder="Ej: aroma de ambiente, música suave, moño de marca">
+            </div>
+
+            <div class="card">
+                <h2 style="margin-top:0;">Plan de acción: 3 mejoras esta semana</h2>
+                <table id="visualPlan">
+                    <thead>
+                        <tr><th style="width:40px;">#</th><th>Qué cambio + acción concreta</th><th style="width:160px;">¿Para cuándo?</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <div class="btn-row">
+                    <button class="btn small ghost" onclick="clearActivity('vis')">Limpiar</button>
+                </div>
+            </div>
+
+            <p class="quote">Tu marca es lo que los demás dicen de vos cuando no estás. Asegurate de que digan que sos el mejor, no el más barato.</p>
+        </section>
+
+        <!-- ============ SLIDE 3: AVATAR ============ -->
+        <section class="slide" id="s3">
+            <span class="badge">LECCIÓN 1.3</span>
+            <h1>Avatar de <span class="accent">Cliente Ideal</span></h1>
+            <div class="objective"><strong>Objetivo:</strong> definir a quién querés atraer para que tu marca, tus
+                precios y tu comunicación filtren a los clientes correctos (los que valoran, no los que solo buscan
+                precio).</div>
+
+            <div class="card">
+                <h2 style="margin-top:0;">Ficha del Avatar</h2>
+                <div class="field-grid">
+                    <div><label>Nombre ficticio</label><input type="text" data-key="av_nombre" placeholder="Ej: Laura"></div>
+                    <div><label>Edad aproximada</label><input type="text" data-key="av_edad" placeholder="Ej: 38"></div>
+                    <div><label>Zona (barrio / partido)</label><input type="text" data-key="av_zona" placeholder="Ej: Caballito / Vicente López"></div>
+                    <div><label>Nivel de ingresos</label><input type="text" data-key="av_ingresos" placeholder="Ej: medio-alto"></div>
+                    <div><label>Mascota(s)</label><input type="text" data-key="av_mascota" placeholder="Ej: Caniche 'Coco'"></div>
+                    <div><label>Relación con la mascota</label><input type="text" data-key="av_relacion" placeholder="Ej: es como un hijo"></div>
+                </div>
+
+                <label>Lo que MÁS valora</label>
+                <ul class="checklist" style="columns:2;">
+                    <li><input type="checkbox" data-key="av_v1"> Seguridad</li>
+                    <li><input type="checkbox" data-key="av_v2"> Higiene</li>
+                    <li><input type="checkbox" data-key="av_v3"> Estética de alta calidad</li>
+                    <li><input type="checkbox" data-key="av_v4"> Trato amoroso</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2 style="margin-top:0;">Sus miedos y cómo los desactivo</h2>
+                <table id="avatarFears">
+                    <thead>
+                        <tr><th style="width:50%;">Miedo principal</th><th>Cómo lo desactivo (técnica)</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <p class="save-hint">Técnicas: Transparencia Total · Reporte de Bienestar · Gestión de Expectativas.</p>
+            </div>
+
+            <div class="card">
+                <h2 style="margin-top:0;">Mi mensaje al Avatar</h2>
+                <p style="font-size:15px; color:var(--text-muted)">Completá una frase con tono de "autoridad con ternura":</p>
+                <textarea data-key="av_mensaje" placeholder="En [tu local] entendemos que [mascota] es parte de tu familia. Por eso ..."></textarea>
+                <div class="btn-row">
+                    <button class="btn small ghost" onclick="clearActivity('av')">Limpiar</button>
+                </div>
+            </div>
+
+            <p class="quote">Un cliente que confía en vos para el cuidado de su mascota no se va ni aunque la competencia cobre la mitad.</p>
+        </section>
+
+        <!-- ============ SLIDE 4: CIERRE ============ -->
+        <section class="slide" id="s4">
+            <span class="badge">CIERRE DEL MÓDULO</span>
+            <h1>Tus <span class="accent">tareas de 7 días</span></h1>
+            <p class="lead">Estos 3 entregables son la base de los Módulos 2 y 3. Traelos completos a la próxima clase.</p>
+
+            <div class="card">
+                <h2 style="margin-top:0;">🕐 Tarea 1 — Auditoría de Tiempo</h2>
+                <ul class="checklist">
+                    <li><input type="checkbox"> Registrar 3 días completos y clasificar cada tarea (O/A/E).</li>
+                    <li><input type="checkbox"> Delegar o automatizar 1 tarea operativa.</li>
+                </ul>
+                <div class="pill-row"><span class="pill">🎯 Meta: recuperar al menos 3 horas en la semana</span></div>
+            </div>
+
+            <div class="card">
+                <h2 style="margin-top:0;">👁️ Tarea 2 — Auditoría Visual</h2>
+                <ul class="checklist">
+                    <li><input type="checkbox"> Tomar las capturas y puntuar cada punto de contacto.</li>
+                    <li><input type="checkbox"> Ejecutar las 3 mejoras visuales planificadas.</li>
+                </ul>
+                <div class="pill-row"><span class="pill">🎯 Meta: 3/3 mejoras con foto antes/después</span></div>
+            </div>
+
+            <div class="card">
+                <h2 style="margin-top:0;">🎯 Tarea 3 — Avatar de Cliente</h2>
+                <ul class="checklist">
+                    <li><input type="checkbox"> Completar la ficha del avatar analizando 3 clientes reales.</li>
+                    <li><input type="checkbox"> Entregar cada mascota con un "Reporte de Bienestar" personalizado.</li>
+                </ul>
+                <div class="pill-row"><span class="pill">🎯 Meta: mínimo 5 reportes y contar agradecimientos</span></div>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+                <button class="btn ghost" data-go="0">↺ Volver al inicio</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============ FOOTER NAV ============ -->
+    <div class="footer-nav">
+        <button class="btn ghost small" id="prevBtn">← Anterior</button>
+        <span class="step-label" id="stepLabel">1 / 5 · Inicio</span>
+        <div class="progress"><span id="progressBar"></span></div>
+        <button class="btn small" id="nextBtn">Siguiente →</button>
+    </div>
+
+    <!-- Cliente Supabase (key pública / anon) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        /* ============ CONFIG SUPABASE ============ */
+        const SB_URL = 'https://kqwuvhfgykhjosglsznd.supabase.co';
+        const SB_KEY = 'sb_publishable_Y2ofYoqVcZrX2CDtheGZ6g_uae2pl2J';
+        const SB_TABLE = 'glam_mod1_respuestas';
+        const sb = (window.supabase && SB_URL) ? window.supabase.createClient(SB_URL, SB_KEY) : null;
+
+        const SLIDES = ['Inicio', '1.1 Auditoría de Tiempo', '1.2 Auditoría Visual', '1.3 Avatar de Cliente', 'Cierre'];
+        let current = 0;
+
+        const slides = document.querySelectorAll('.slide');
+        const tabs = document.querySelectorAll('.nav-tabs button');
+
+        function go(i) {
+            current = Math.max(0, Math.min(SLIDES.length - 1, i));
+            slides.forEach((s, idx) => s.classList.toggle('active', idx === current));
+            tabs.forEach((t, idx) => t.classList.toggle('active', idx === current));
+            document.getElementById('stepLabel').textContent = `${current + 1} / ${SLIDES.length} · ${SLIDES[current]}`;
+            document.getElementById('progressBar').style.width = ((current + 1) / SLIDES.length * 100) + '%';
+            document.getElementById('prevBtn').disabled = current === 0;
+            document.getElementById('nextBtn').disabled = current === SLIDES.length - 1;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.getElementById('prevBtn').onclick = () => go(current - 1);
+        document.getElementById('nextBtn').onclick = () => go(current + 1);
+        document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', () => go(+el.dataset.go)));
+        document.addEventListener('keydown', e => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+            if (e.key === 'ArrowRight') go(current + 1);
+            if (e.key === 'ArrowLeft') go(current - 1);
+        });
+
+        /* ---------- PERSISTENCE ---------- */
+        const STORE = 'glam_mod1_actividades';
+        function loadStore() { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } }
+        function saveStore(data) { localStorage.setItem(STORE, JSON.stringify(data)); scheduleSync(); }
+        let store = loadStore();
+
+        /* ---------- SUPABASE SYNC ---------- */
+        // ID de sesión estable por navegador (para hacer upsert sobre la misma fila)
+        const SESSION_KEY = 'glam_mod1_session_id';
+        function uuid() {
+            if (crypto && crypto.randomUUID) return crypto.randomUUID();
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+                const r = Math.floor(Math.random() * 16), v = c === 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+        let sessionId = localStorage.getItem(SESSION_KEY);
+        if (!sessionId) { sessionId = uuid(); localStorage.setItem(SESSION_KEY, sessionId); }
+
+        const statusEl = () => document.getElementById('syncStatus');
+        function setStatus(txt) { const e = statusEl(); if (e) e.textContent = txt; }
+
+        let syncTimer = null;
+        function scheduleSync() {
+            if (!sb) { setStatus('💾 Guardado local (sin conexión a la base).'); return; }
+            setStatus('✍️ Editando…');
+            clearTimeout(syncTimer);
+            syncTimer = setTimeout(syncToSupabase, 1200); // debounce 1.2s
+        }
+
+        async function syncToSupabase() {
+            if (!sb) return;
+            setStatus('🔄 Guardando en la base…');
+            const payload = {
+                session_id: sessionId,
+                alumno_nombre: store.alumno_nombre || null,
+                alumno_email: store.alumno_email || null,
+                respuestas: store
+            };
+            const { error } = await sb.from(SB_TABLE).upsert(payload, { onConflict: 'session_id' });
+            if (error) {
+                console.error('Supabase error:', error);
+                setStatus('⚠️ No se pudo guardar en la base (se conserva localmente). ' + (error.message || ''));
+            } else {
+                const t = new Date();
+                const hh = String(t.getHours()).padStart(2, '0'), mm = String(t.getMinutes()).padStart(2, '0');
+                setStatus(`✅ Respuestas guardadas en la base · ${hh}:${mm}`);
+            }
+        }
+
+        function persistField(el) {
+            const k = el.dataset.key;
+            if (!k) return;
+            store[k] = el.type === 'checkbox' ? el.checked : el.value;
+            saveStore(store);
+        }
+        function restoreField(el) {
+            const k = el.dataset.key;
+            if (!k || !(k in store)) return;
+            if (el.type === 'checkbox') el.checked = store[k]; else el.value = store[k];
+        }
+
+        /* ---------- TIME TABLE ---------- */
+        const TYPES = [['', '— Tipo —'], ['O', '🔴 Operativa'], ['A', '🟡 Administrativa'], ['E', '🟢 Estratégica']];
+        const DECIS = ['', 'Delegar', 'Automatizar', 'Mantener'];
+
+        function timeRowHTML(d = {}) {
+            const typeOpts = TYPES.map(t => `<option value="${t[0]}" ${d.type === t[0] ? 'selected' : ''}>${t[1]}</option>`).join('');
+            const decOpts = DECIS.map(o => `<option ${d.dec === o ? 'selected' : ''}>${o || '— Decisión —'}</option>`).join('');
+            return `<td><input type="text" class="t-hora" value="${d.hora || ''}" placeholder="09:00"></td>
+                <td><input type="text" class="t-act" value="${d.act || ''}" placeholder="Actividad"></td>
+                <td><select class="t-type type-${d.type || ''}">${typeOpts}</select></td>
+                <td><input type="number" class="t-min" value="${d.min || ''}" placeholder="0"></td>
+                <td><select class="t-dec">${decOpts}</select></td>
+                <td><button class="row-del" title="Borrar">×</button></td>`;
+        }
+        function addTimeRow(d) {
+            const tr = document.createElement('tr');
+            tr.innerHTML = timeRowHTML(d);
+            document.querySelector('#timeTable tbody').appendChild(tr);
+            tr.querySelector('.row-del').onclick = () => { tr.remove(); saveTime(); };
+            tr.querySelectorAll('input, select').forEach(inp => inp.addEventListener('input', () => {
+                if (inp.classList.contains('t-type')) inp.className = 't-type type-' + inp.value;
+                saveTime();
+            }));
+        }
+        function saveTime() {
+            const rows = [...document.querySelectorAll('#timeTable tbody tr')].map(tr => ({
+                hora: tr.querySelector('.t-hora').value,
+                act: tr.querySelector('.t-act').value,
+                type: tr.querySelector('.t-type').value,
+                min: tr.querySelector('.t-min').value,
+                dec: tr.querySelector('.t-dec').value
+            }));
+            store.timeRows = rows; saveStore(store); recalcTime();
+        }
+        function recalcTime() {
+            let o = 0, a = 0, e = 0;
+            document.querySelectorAll('#timeTable tbody tr').forEach(tr => {
+                const m = parseFloat(tr.querySelector('.t-min').value) || 0;
+                const t = tr.querySelector('.t-type').value;
+                if (t === 'O') o += m; else if (t === 'A') a += m; else if (t === 'E') e += m;
+            });
+            sumO.textContent = o; sumA.textContent = a; sumE.textContent = e;
+        }
+
+        /* ---------- VISUAL TABLE ---------- */
+        const VIS_POINTS = ['Fachada / Cartel', 'Vidriera / Entrada', 'Recepción / Orden', 'Olor / Aroma', 'Música / Ambiente', 'Uniforme / Presencia', 'Perfil de WhatsApp', 'Instagram (perfil + feed)', 'Link / mensaje de reserva'];
+        function buildVisual() {
+            const tb = document.querySelector('#visualTable tbody');
+            VIS_POINTS.forEach((p, i) => {
+                const saved = (store.visual && store.visual[i]) || {};
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td><strong>${p}</strong></td>
+                    <td><input type="text" class="v-com" value="${saved.com || ''}" placeholder="¿Qué transmite?"></td>
+                    <td><div class="score-group" data-i="${i}">${[1,2,3,4].map(n => `<button data-n="${n}" class="${saved.score == n ? 'sel' : ''}">${n}</button>`).join('')}</div></td>`;
+                tb.appendChild(tr);
+                tr.querySelector('.v-com').addEventListener('input', saveVisual);
+                tr.querySelectorAll('.score-group button').forEach(b => b.onclick = () => {
+                    tr.querySelectorAll('.score-group button').forEach(x => x.classList.remove('sel'));
+                    b.classList.add('sel'); saveVisual();
+                });
+            });
+        }
+        function saveVisual() {
+            const data = [...document.querySelectorAll('#visualTable tbody tr')].map(tr => ({
+                com: tr.querySelector('.v-com').value,
+                score: (tr.querySelector('.score-group button.sel') || {}).dataset?.n || ''
+            }));
+            store.visual = data; saveStore(store); recalcVisual();
+        }
+        function recalcVisual() {
+            const scores = (store.visual || []).map(v => +v.score).filter(Boolean);
+            document.getElementById('visualAvg').textContent = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1) : '–';
+        }
+        function buildVisualPlan() {
+            const tb = document.querySelector('#visualPlan tbody');
+            for (let i = 0; i < 3; i++) {
+                const saved = (store.visPlan && store.visPlan[i]) || {};
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${i + 1}</td>
+                    <td><input type="text" class="p-what" value="${saved.what || ''}" placeholder="Mejora + acción concreta"></td>
+                    <td><input type="text" class="p-when" value="${saved.when || ''}" placeholder="Fecha"></td>`;
+                tb.appendChild(tr);
+                tr.querySelectorAll('input').forEach(inp => inp.addEventListener('input', saveVisPlan));
+            }
+        }
+        function saveVisPlan() {
+            store.visPlan = [...document.querySelectorAll('#visualPlan tbody tr')].map(tr => ({
+                what: tr.querySelector('.p-what').value, when: tr.querySelector('.p-when').value
+            }));
+            saveStore(store);
+        }
+
+        /* ---------- AVATAR FEARS ---------- */
+        function buildFears() {
+            const tb = document.querySelector('#avatarFears tbody');
+            for (let i = 0; i < 3; i++) {
+                const saved = (store.fears && store.fears[i]) || {};
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td><input type="text" class="f-fear" value="${saved.fear || ''}" placeholder="Ej: miedo a un accidente"></td>
+                    <td><input type="text" class="f-fix" value="${saved.fix || ''}" placeholder="Ej: envío foto del perro relajado"></td>`;
+                tb.appendChild(tr);
+                tr.querySelectorAll('input').forEach(inp => inp.addEventListener('input', saveFears));
+            }
+        }
+        function saveFears() {
+            store.fears = [...document.querySelectorAll('#avatarFears tbody tr')].map(tr => ({
+                fear: tr.querySelector('.f-fear').value, fix: tr.querySelector('.f-fix').value
+            }));
+            saveStore(store);
+        }
+
+        /* ---------- CLEAR ---------- */
+        function clearActivity(which) {
+            if (!confirm('¿Borrar los datos de esta actividad?')) return;
+            if (which === 'time') {
+                store.timeRows = []; delete store.time_ladrones; delete store.time_valorHora; delete store.time_accion;
+                document.querySelector('#timeTable tbody').innerHTML = '';
+                seedTime();
+            } else if (which === 'vis') {
+                store.visual = []; store.visPlan = [];
+                ['vis_paleta','vis_tipo','vis_wow'].forEach(k => delete store[k]);
+                document.querySelector('#visualTable tbody').innerHTML = '';
+                document.querySelector('#visualPlan tbody').innerHTML = '';
+                buildVisual(); buildVisualPlan();
+            } else if (which === 'av') {
+                store.fears = [];
+                Object.keys(store).filter(k => k.startsWith('av_')).forEach(k => delete store[k]);
+                document.querySelector('#avatarFears tbody').innerHTML = '';
+                buildFears();
+            }
+            saveStore(store);
+            document.querySelectorAll('[data-key]').forEach(restoreField);
+            recalcTime(); recalcVisual();
+        }
+
+        function seedTime() {
+            const rows = store.timeRows && store.timeRows.length ? store.timeRows : [{}, {}, {}];
+            rows.forEach(r => addTimeRow(r));
+        }
+
+        /* ---------- INIT ---------- */
+        document.querySelectorAll('[data-key]').forEach(el => {
+            restoreField(el);
+            el.addEventListener('input', () => persistField(el));
+            el.addEventListener('change', () => persistField(el));
+        });
+        seedTime();
+        buildVisual(); buildVisualPlan();
+        buildFears();
+        recalcTime(); recalcVisual();
+        go(0);
+
+        // Estado inicial de conexión
+        if (sb) {
+            setStatus(store.alumno_nombre ? '✅ Conectado a la base. Tus cambios se guardan solos.' : '🟢 Conectado a la base. Identificate y empezá a completar.');
+        } else {
+            setStatus('💾 Guardado local (no se pudo cargar el cliente de la base).');
+        }
+    </script>
+</body>
+
+</html>

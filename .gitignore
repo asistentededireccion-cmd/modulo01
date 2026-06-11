@@ -1,0 +1,20 @@
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+
+# Dependencias / build
+node_modules/
+dist/
+build/
+
+# Logs y temporales
+*.log
+*.tmp
+
+# App con repo git propio (se versiona aparte)
+glam-xl-app/
